@@ -1,3 +1,21 @@
+CREATE OR REPLACE PACKAGE xlsx_export_pkg AS
+  FUNCTION table_to_xlsx (
+    p_table_name IN VARCHAR2,
+    p_where      IN VARCHAR2 DEFAULT NULL,
+    p_order_by   IN VARCHAR2 DEFAULT NULL
+  ) RETURN BLOB;
+
+  PROCEDURE get_xlsx (
+    p_table_name IN  VARCHAR2,
+    p_file       OUT BLOB,
+    p_where      IN  VARCHAR2 DEFAULT NULL,
+    p_order_by   IN  VARCHAR2 DEFAULT NULL
+  );
+END xlsx_export_pkg;
+/
+  
+  
+  
 CREATE OR REPLACE PACKAGE BODY xlsx_export_pkg AS
 
   TYPE t_entry IS RECORD (
